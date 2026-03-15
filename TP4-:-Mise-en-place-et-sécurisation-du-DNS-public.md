@@ -1,6 +1,6 @@
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Hasanov Mustafa
+Date de réalisation : 15/03/2026
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
