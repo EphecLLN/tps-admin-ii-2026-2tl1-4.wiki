@@ -1,5 +1,5 @@
 
-Noms des auteurs :  Hasanov Mustafa
+Noms des auteurs :  Hasanov Mustafa , Peeters Arnaud
 Date de réalisation : 15/03/2026
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
@@ -14,8 +14,8 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 Quelle sera votre hiérarchie de répertoires?  
 
 ```
-server
-  ├── dns
+  
+  ├── server
   |    └── bind
   |          ├── config
   |          ├── zones
