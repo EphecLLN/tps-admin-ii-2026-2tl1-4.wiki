@@ -17,6 +17,21 @@ Quelle sera votre hiérarchie de répertoires?
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
+repository : 
+
+```
+server
+  ├── dns
+  |    └── bind
+  |          ├── config
+  |          ├── zones
+  |          └── logs
+  |
+  ├── docker
+  |
+  └── backups
+```
+
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
