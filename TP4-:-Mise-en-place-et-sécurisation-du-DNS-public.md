@@ -13,12 +13,6 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 Quelle sera votre hiérarchie de répertoires?  
 
-**Votre repository Github et son Wiki**
-
-Quelle structure allez-vous donner au repository et au wiki ?  
-
-repository : 
-
 ```
 server
   ├── dns
@@ -31,6 +25,14 @@ server
   |
   └── backups
 ```
+
+**Votre repository Github et son Wiki**
+
+Quelle structure allez-vous donner au repository et au wiki ?  
+
+repository : 
+
+
 
 **Méthode de configuration**
 
