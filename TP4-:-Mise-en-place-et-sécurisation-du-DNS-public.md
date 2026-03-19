@@ -17,11 +17,13 @@ Quelle sera votre hiérarchie de répertoires?
   
   ├── server
   |    └── bind
+  |          ├── Dockerfile
   |          ├── config
   |          ├── zones
   |          └── logs
   |
   ├── docker
+  |     └── docker-compose.yml
   |
   └── backups
 ```
