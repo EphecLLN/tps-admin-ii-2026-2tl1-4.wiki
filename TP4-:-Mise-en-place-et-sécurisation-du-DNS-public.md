@@ -23,7 +23,6 @@ Quelle sera votre hiérarchie de répertoires?
   |          └── logs
   |
   ├── docker
-  |     └── docker-compose.yml
   |
   └── backups
 ```
