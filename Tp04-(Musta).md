@@ -82,13 +82,40 @@ Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez
 `Dans zone "nom de domaine" {} : "type master; #car serveur autoritaire" et "file "/var/cache/bind/<nom de domaine>.zone"; #c'est l'endroit ou bind sauvegardera" `
 
 - Pourquoi interdit-on la récursion ? 
+
+`On interdit la récursion pour éviter que n'importe qui puisse intéragir avec le serveur, ca permet que des pirates se servent du serveur`
+
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
+`Configurer une zone inverse est utile que pour le propriétaire de l'ip (en gros le domaine)`
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l1-4.ephec-ti.be." {
+  type master;
+  file "/var/cache/bind/l1-4.ephec-ti.be.zone";
+  allow-transfer {
+    none;
+  };
+  inline-signing yes;     #DNSSEC cree les cles
+  dnssec-policy default;  #DNSSEC cree les cles
+  dnssec-validation auto;  #Sert si le serveur devient resolveur
+};
+```
+
 Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
+- Quelles commandes avez-vous utilisées?
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
