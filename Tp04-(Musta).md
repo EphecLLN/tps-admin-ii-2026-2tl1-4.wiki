@@ -73,7 +73,7 @@ Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
 
-#Dans le fichier de config (named.conf):
+**Dans le fichier de config (named.conf):**
 
 `Dans options{} : "recursion no; #cette ligne bloque la récursion"`
 
