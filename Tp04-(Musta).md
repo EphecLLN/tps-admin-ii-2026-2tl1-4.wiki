@@ -56,12 +56,19 @@ Quelle structure allez-vous donner au repository et au wiki ?
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 
-/ 
+```
+l1-4.ephec-ti.be
+```
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+
+`dig @localhost google.com #cette commande nous donne l'ip de google sans aucune erreur` 
+-> `la récursion est autorisé (;; WARNING: recursion requested but not available si pas`
+
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
