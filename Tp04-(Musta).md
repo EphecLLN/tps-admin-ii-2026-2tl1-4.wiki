@@ -67,7 +67,7 @@ l1-4.ephec-ti.be
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
 
 `dig @localhost google.com #cette commande nous donne l'ip de google sans aucune erreur` 
--> `la récursion est autorisé (;; WARNING: recursion requested but not available si pas`
+-> `la récursion est autorisé (;; WARNING: recursion requested but not available si pas)`
 
 ### 1.2.2. Configuration du mode autoritaire 
 
