@@ -72,6 +72,12 @@ Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+
+#Dans le fichier de config (named.conf):
+`Dans options{} : "recursion no; #cette ligne bloque la récursion"`
+`"allow-query { any; }; #cette ligne permet a tout le monde de faire une requête au serveur"`
+`Dans zone "nom de domaine" {} : "type master; #car serveur autoritaire" et "file "/var/cache/bind/<nom de domaine>.zone"; #c'est l'endroit ou bind sauvegardera" `
+
 - Pourquoi interdit-on la récursion ? 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
