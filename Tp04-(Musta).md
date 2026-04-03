@@ -149,13 +149,25 @@ ENTRYPOINT ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ```
 docker build -t serveur-dns-auth 
 docker run -d --name=dns -p 53:53/udp -p 53:53/tcp serveur-dns-auth
+docker ps # doit montrer que l'image est up
 ```
 
 
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+
+```
+l1-4 IN NS ns.l1-4.ephec-ti.be.
+
+ns.l1-4 IN A 91.134.137.237
+```
+
 - Montrez via des screenshots que la délégation fonctionne.  
+
+
+<img width="1342" height="462" alt="image" src="https://github.com/user-attachments/assets/2ca7c2a8-f1db-439c-a33b-86bd5d8a608c" />
+
 
 ## 1.4. Validation du serveur autoritaire
 
