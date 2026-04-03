@@ -146,6 +146,11 @@ ENTRYPOINT ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 
 - Comment avez-vous validé votre image ? 
 
+```
+docker build -t serveur-dns-auth 
+docker run -d --name=dns -p 53:53/udp -p 53:53/tcp serveur-dns-auth
+```
+
 
 ## 1.3. Délégation de la zone
 
