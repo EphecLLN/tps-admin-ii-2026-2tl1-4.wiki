@@ -168,8 +168,24 @@ ns.l1-4 IN A 91.134.137.237
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+<img width="1137" height="826" alt="image" src="https://github.com/user-attachments/assets/ac3d29b0-5967-4424-9401-cd9060423528" />
+
 - Expliquez avec vos mots ce que signifie chaque test
+```
+Address: Valide si l'ip est correct
+
+Connectivity: Verifie l'accès éxterieur
+
+Consistency & Syntax: Pas de contradiction ni de faute dans les fichiers
+
+DNSSEC: Vérifie si la sécurité du DNS fonctionne
+```
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+
+```
+
+```
 
 ## 1.5. Pour aller plus loin [facultatif]
 
