@@ -165,10 +165,6 @@ ns.l1-4 IN A 91.134.137.237
 
 - Montrez via des screenshots que la délégation fonctionne.  
 
-
-<img width="1342" height="462" alt="image" src="https://github.com/user-attachments/assets/2ca7c2a8-f1db-439c-a33b-86bd5d8a608c" />
-
-
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
