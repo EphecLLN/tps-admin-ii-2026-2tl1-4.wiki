@@ -73,7 +73,9 @@ Leurs pages html sont bien partagées :
 2. Documentez les commandes importantes. 
 
 La création d'un fichier docker-compose.yml : 
-``version: "3"
+
+```
+version: "3"
 name: tp2
 services:
   web1:
@@ -100,7 +102,10 @@ networks:
     driver: bridge 
     ipam: 
       config: 
-        - subnet: 10.0.1.0/24``
+        - subnet: 10.0.1.0/24
+```
+
+`export DOCKER_API_VERSION=1.41` : si jamais une erreur dû à la version de l'api docker apparait
 
 ``docker-compose up`` : lancer l'infrastructure 
 
