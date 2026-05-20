@@ -48,11 +48,53 @@ Sur quels nodes va être exécuté ce service ?
 
 Les containers vont être répartis équitablement entre les nodes en fonction des disponibilités (active) et des ressources (CPU, RAM...)
 
+Pour changer le nombre de container dans le docker swarm : 
+
+```docker service scale <votre_service>=3```
+
+Pour mettre à jour le docker swarm avec une nouvelle image : 
+
+```docker service update --image=<votre_nouvelle_image> <votre_service>```
 ---
 
-# 3. Sécurisation des données
+# 2. Un nouveau service Web pour WoodyToys
 
-## 3.1. Isolation de la base de données
+## 2.1. Découverte de l’application
+
+J'ai modifié le port du reverse proxy car le 80 était déjà occupé et fichier docker-compose.yml car la 1ère ligne "version" posait problème : 
+
+```services:
+  db:
+    build: ./database
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    ports:
+      - '3306:3306'
+
+  api:
+    build: ./api
+    restart: always
+    links:
+      - "db"
+
+  front:
+    build: ./front
+
+  reverse:
+    build: ./reverse-proxy
+    ports:
+      - "8080:8080"
+    depends_on:
+      - front
+      - api
+```
+Avec ce docker-compose.yml je parviens à voir le site en précisant le port 8080
+
+## Déploiement de l’application sur Docker Swarm
 
 ### Procédure technique pas à pas pour refaire la manipulation :
 
