@@ -55,6 +55,7 @@ Pour changer le nombre de container dans le docker swarm :
 Pour mettre à jour le docker swarm avec une nouvelle image : 
 
 ```docker service update --image=<votre_nouvelle_image> <votre_service>```
+
 ---
 
 # 2. Un nouveau service Web pour WoodyToys
@@ -63,7 +64,8 @@ Pour mettre à jour le docker swarm avec une nouvelle image :
 
 J'ai modifié le port du reverse proxy car le 80 était déjà occupé et fichier docker-compose.yml car la 1ère ligne "version" posait problème : 
 
-```services:
+```
+services:
   db:
     build: ./database
     cap_add:
