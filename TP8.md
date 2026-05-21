@@ -98,3 +98,6 @@ Avec ce docker-compose.yml je parviens à voir le site en précisant le port 808
 
 ## Déploiement de l’application sur Docker Swarm
 
+Pour créer une stack docker swarm à partir d'un docker-compose.yml (les images doivent déjà exister) : 
+
+```docker stack deploy -c docker-compose.yml <NOM_DE_LA_STACK>```
