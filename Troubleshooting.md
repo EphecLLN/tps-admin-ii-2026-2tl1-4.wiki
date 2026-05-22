@@ -4,6 +4,7 @@
 - Auteurs du rapport : HASANOV Mustafa, SCHENKEL Lucas, PETERS Arnaud
 - Lien vers l'issue Github du bug considéré
 https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-10/issues/2
+- Il n'y a pas eu d'usage de l'ia
 
 ## 1. Retour sur la reproduction du bug
 
