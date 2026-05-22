@@ -109,15 +109,43 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 ## 5. Continuité d'Activité et Reprise (BCP / DRP)
 
 ### 5.1. Plan de Continuité d'Activité (BCP)
+Dans le cadre d'un hébergement sur un serveur VPS unique, la tolérance aux pannes est limitée (pas de haute disponibilité). Le BCP se concentre donc sur la réduction de l'impact :
 
-*Comment l'entreprise maintient-elle ses opérations en cas de perturbations ?*
+* Communication : En cas de panne, modification du DNS pour rediriger temporairement le nom de domaine de WoodyToys vers une page statique de maintenance hébergée sur un autre serveur (ex: Github Pages).
+
+* Organisation : Mise en place d'une procédure d'astreinte pour que l'équipe technique soit alertée (via l'alerting du point 4.1) et puisse lancer le DRP immédiatement.
 
 ### 5.2. Plan de Reprise après Sinistre (DRP)
+Ce plan décrit la restauration de l'application (serveur HS, attaque ransomware, suppression accidentelle).
 
-*Comment restaurer l'application et les données après un incident majeur ?*
+Objectifs :
 
-- **Objectifs :**
-  - **RTO (Recovery Time Objective) : *valeur + justification*
-  - **RPO (Recovery Point Objective) : *valeur + justification*
-- **Stratégie de sauvegarde :**
-- **Procédure de reprise :** *Décrivez ce que vous feriez concrètement si l'application utilisée dans les TPs est victime d'une attaque.  Comment rétablir le service?*  
+* RTO (Recovery Time Objective) : 4 heures.
+
+> Justification : C'est le temps maximum estimé pour provisionner un nouveau VPS, configurer la sécurité de base, tirer le code via Git et relancer les conteneurs Docker. Un arrêt plus long impacterait trop les ventes de WoodyToys.
+
+* RPO (Recovery Point Objective) : 24 heures.
+
+> Justification : Les données critiques (commandes des clients) peuvent être perdues sur une fenêtre maximale d'un jour. Un RPO plus court nécessiterait une infrastructure de réplication de base de données trop complexe pour le budget actuel.
+
+**Stratégie de sauvegarde :**
+
+* Quoi : Dump complet de la base de données (produits et commandes) et sauvegarde des fichiers de configuration spécifiques (.env, certificats TLS). Le code source et les fichiers docker-compose.yml sont déjà sauvés sur Github.
+
+* Où : Externalisation des sauvegardes hors site (ex: un bucket S3 ou un autre serveur de stockage distant).
+
+* Fréquence : Sauvegarde automatique toutes les nuits via une tâche automatisée (Cron).
+
+Procédure de reprise (en cas de perte totale du VPS) :
+
+1. Provisionnement : Louer et démarrer un nouveau VPS chez le fournisseur cloud.
+
+2. Sécurisation : Appliquer la configuration de base (changement des mots de passe, clés SSH, configuration du pare-feu UFW).
+
+3. Récupération du code : Cloner le repository Github contenant l'infrastructure as code (fichiers docker-compose, configurations).
+
+4. Restauration des données : Télécharger le dernier backup de la base de données depuis le stockage externe et le réinjecter.
+
+5. Déploiement : Relancer l'application complète via la commande docker compose up -d.
+
+6. Redirection : Mettre à jour l'enregistrement DNS de WoodyToys pour qu'il pointe vers l'adresse IP du nouveau VPS.
