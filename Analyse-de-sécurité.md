@@ -17,11 +17,7 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 *Insérez ici votre schéma réseau clair et complet. Le schéma doit utiliser les conventions habituelles et identifier :*
 
-- *Les couches hôtes et les couches conteneurisées.*
-- *Les services et les liens réseaux*.
-- *La segmentation en zone et les éventuels devices intermédiaires (FW)*.
-- *Les liens réseaux ad-hoc.*
-- *Les adresses IP et les ports.  Pour ces derniers, représentez également ceux qui sont publiés sur l'Internet.  
+<img width="665" height="495" alt="image" src="https://github.com/user-attachments/assets/59bd0906-6a6f-4aa5-9147-639587cabb22" />
 
 ### 1.2. Justification du schéma
 
