@@ -21,7 +21,14 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 ### 1.2. Justification du schéma
 
-*Expliquez vos choix architecturaux. Pourquoi cette segmentation ? Pourquoi ces adresses IP ? Vous pouvez déjà faire le lien avec l'analyse de sécurité qui vient après.*
+
+```
+Flux Internet (Ports 80/443) : Seul le trafic web est autorisé à atteindre le VPS.
+Reverse Proxy (DMZ) : C'est le seul conteneur exposé au trafic externe (il agit comme un bouclier).
+Serveur (Port 5000) : Il est invisible d'Internet et répond qu'au Proxy.
+Base de Données (Port 3306) : Elle doit être isolé, elle n'est accessible que par le serveur.
+Adresses IP (172.x.x.x) : Ce sont des ip publics.
+```
 
 ### 2.3. Identification et description des flux
 
