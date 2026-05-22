@@ -52,11 +52,11 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 ### 3.1. Identification des Biens
 
-*Listez les actifs critiques de l'infrastructure WoodyToys (serveurs, bases de données, données utilisateurs, code source, etc.), et expliquez brièvement en quoi ils sont importants à protéger*
-
-- **Actif 1 :** [Nom/Description]
-- **Actif 2 :** [Nom/Description]
-- ...
+- **Actif 1 :** VPS. Contient l'ensemble des containers de l'application
+- **Actif 2 :** Application web. Points d'accès des utilisateurs
+- **Actif 3 :** Base de données. Contient la liste des produits et la liste des commandes passées
+- **Actif 4 :** API. Gère les requêtes et et accède à la base de données
+- **Actif 5 :** Reverse-proxy. Gère le routage http/https
 
 ### 3.2. Analyse de risques
 
@@ -64,18 +64,25 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 | #   | Bien            | Vulnérabilité                             | Menace                    | Probabilité | Impact                                         | Estimation du risque | Contre-mesure                                                 |
 | --- | --------------- | ----------------------------------------- | ------------------------- | ----------- | ---------------------------------------------- | -------------------- | ------------------------------------------------------------- |
-| 1   | Base de données | Défaillance du système de stockage        | Perte de données          | Moyenne     | Fort                                           | Elevé                | Backup hors site                                              |
-| 2   | Base de données | Entrées utilisateurs non validées         | Injections SQL            | Moyen       | Faible (pas d'information critique dans la DB) | Moyen                | Sécurisation des champs d'input                               |
-| 3   | Serveur         | Accès non limité depuis le réseau interne | Intrusion dans le système | moyenne     | Fort                                           | Elevé                | Sécurisation des accès administrateur et ségrégation en VLANs |
+| 1   | Base de données | Défaillance du système de stockage        | Perte de données          | Moyenne     | Fort                                           | Elevé                | Backup hors site |
+| 2   | Base de données | Fuite du mot de passe         | Récupération via docker inspect            | Moyenne      | Moyen (pas d'information critique dans la DB) | Moyen                | Ne pas mettre les mots de passe en variable d'environnement du container|
+| 3   | Application web   | Mauvaise gestion de session | Vol de session, compte compromis | Fort| Fort | Elevé                | Authentification à 2 facteurs |
+| 4   | API         | Endpoint non authentifiés| Accès non autorisé aux données| Fort | Moyenne| Elevé  | Authentification par token JWT |
+| 5   | Reverse-proxy  | TLS mal configuré| Redirection de trafic| Moyenne| Moyenne| Elevé  | Optimiser la configuration du TLS|
+| 6   | VPS         | Fuite de clé privée| Accès non autorisé à toute l'application| Faible| Critique| Critique| Mise en place d'une passphrase sur la clé privée|
+
 
 ### 3.3.  Choix des contre-mesures et risques résiduels
 
 **Sélection des contre-mesures :**
-*Sur base de vos risques priorisés et en tenant compte d'un budget limité (PME), choisissez, parmi les contre-mesures, celles qu'il est raisonnable de mettre en place.  
+-Mise en place d'une passphrase sur la clé privée
+-Backups de la base données hors site
+-Authentification JWT
+-Authentification à 2 facteurs
 
 **Risques résiduels  :**
-*Quels sont les risques qui ne seront pas couvert par des contre-mesures?  En quoi est-ce acceptable?
-
+-TLS mal configuré. Acceptable car il est tout de même mis en place
+-Fuite de mot de passe de la base de données. Acceptable car i n'y a pas de données sensibles dedans et on va mettre en place des backups de celle-ci hors site.
 ---
 
 ## 4. Monitoring et maintenance
