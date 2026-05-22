@@ -60,7 +60,6 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 ### 3.2. Analyse de risques
 
-*Pour chaque bien identifié, listez les vulnérabilités techniques et les menaces associées.  Evaluez ensuite le risque associé et proposez des contre-mesures adéquates.  Pour cela, complétez le tableau. N'hésitez pas à justifier vos choix en complément du tableau*.
 
 | #   | Bien            | Vulnérabilité                             | Menace                    | Probabilité | Impact                                         | Estimation du risque | Contre-mesure                                                 |
 | --- | --------------- | ----------------------------------------- | ------------------------- | ----------- | ---------------------------------------------- | -------------------- | ------------------------------------------------------------- |
@@ -81,13 +80,18 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 -Authentification à 2 facteurs
 
 **Risques résiduels  :**
+
 -TLS mal configuré. Acceptable car il est tout de même mis en place
 -Fuite de mot de passe de la base de données. Acceptable car i n'y a pas de données sensibles dedans et on va mettre en place des backups de celle-ci hors site.
+
 ---
 
 ## 4. Monitoring et maintenance
 
-*Quels outils et processus seront utilisés pour surveiller l'infrastructure ? Comment être prévenus en cas de problème? Comment s'assurer que les contre-mesures sont toujours fonctionnelles ?*
+-Des tests devront être mis en place pour s'assurer que les contre-mesures soient toujours fonctionnelles. 
+-Les mises à jour de sécurité des systèmes devront être faites 
+-Docker logs pour l'analyse des containers
+-Un système de notification par mail (SMTP) sera mis en place en cas de problème
 
 ---
 
