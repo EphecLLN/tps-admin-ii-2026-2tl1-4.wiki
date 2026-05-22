@@ -88,10 +88,21 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 ## 4. Monitoring et maintenance
 
--Des tests devront être mis en place pour s'assurer que les contre-mesures soient toujours fonctionnelles. 
--Les mises à jour de sécurité des systèmes devront être faites 
--Docker logs pour l'analyse des containers
--Un système de notification par mail (SMTP) sera mis en place en cas de problème
+###  4.1. Monitoring (Surveillance continue)
+
+* Centralisation des logs : Collecte et stockage externe des journaux (Reverse-proxy, API, SSH) pour pallier la volatilité de docker logs et permettre des audits.
+
+* Surveillance des ressources : Monitoring de la charge du VPS (CPU, RAM, espace disque) et du statut (Up/Down) des conteneurs.
+
+* Alerting : Configuration de notifications par mail (SMTP) pour les événements critiques : crash de conteneurs, attaques ciblées (via Fail2ban) ou expiration imminente du certificat TLS.
+
+###  4.2. Maintenance (Sécurité à long terme)
+
+* Gestion des mises à jour : Application régulière des patchs de sécurité sur le système hôte (VPS) et reconstruction périodique des images Docker pour mettre à jour les dépendances.
+
+* Scan de vulnérabilités : Analyse des images Docker (ex. : avec Trivy) avant chaque déploiement pour repérer d'éventuelles failles connues (CVE).
+
+* Tests et audits périodiques : Tests réels de restauration des backups de la base de données et revue semestrielle des accès (clés SSH, règles du pare-feu, mots de passe).
 
 ---
 
