@@ -108,7 +108,7 @@ Pour ce qui est de la configuration de nginx, j'ai ceci :
 
 ```
 server {
-    listen 8081;
+    listen 8080;
     # --- MISC SERVICE ---
     location /api/misc/ {
         proxy_pass http://misc-api:5000;
@@ -117,13 +117,13 @@ server {
 
     # --- PRODUCT SERVICE ---
     location /api/products/ {
-        proxy_pass http://product-api:5000;
+        proxy_pass http://products-api:5000;
         proxy_set_header Host $host;
     }
 
     # --- ORDER SERVICE ---
     location /api/orders/ {
-        proxy_pass http://order-api:5000;
+        proxy_pass http://orders-api:5000;
         proxy_set_header Host $host;
     }
 
