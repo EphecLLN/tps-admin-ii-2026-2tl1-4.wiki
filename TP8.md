@@ -101,3 +101,70 @@ Avec ce docker-compose.yml je parviens à voir le site en précisant le port 808
 Pour créer une stack docker swarm à partir d'un docker-compose.yml (les images doivent déjà exister) : 
 
 ```docker stack deploy -c docker-compose.yml <NOM_DE_LA_STACK>```
+
+# Mise en place d’une cache
+
+Pour la mise en cache de certains résultats, nous avons modifié la fonction 'get_heavy()' dans fichier main.py comme ceci : 
+
+```
+@app.route('/api/misc/heavy', methods=['GET'])
+def get_heavy():
+    name = request.args.get('name')
+    # Interroge la cache Redis pour voir s'il existe une clé correspondant à la variable name
+    response = redis_db.get(name)
+    if response is None : # La cache ne contient rien
+        response = woody.make_some_heavy_computation(name) # Calcul de la réponse
+        redis_db.setex(name, 60, response) # Mise en cache de la réponse pour 60 seconde
+    # on rajoute la date pour pas que le resultat ne soit mis en cache par le browser
+    return f'{datetime.now()}: {response}'
+```
+
+Ensuite nous avons mis à jour l'image du container api pour prendre ces modifications en compte. Et nous avons aussi modifié le fichier docker-compose.yml pour y ajouter le container de cache redis et mettre en place le healthcheck afin de vérifier que le container api fonctionne toujours(certains ports ont aussi été changés car c'est une nouvelle stack) : 
+
+```
+version: "3.9"
+
+services:
+  db:
+    image: lucasschnkl/woody_database
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    ports:
+      - '3306:3306'
+
+  api:
+    image: lucasschnkl/woody_api
+    restart: always
+    depends_on:
+      - "db"
+      - "redis"
+    deploy:
+      replicas: 2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/misc/time"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  front:
+    image: lucasschnkl/woody_front
+
+  reverse:
+    image: lucasschnkl/woody_rp
+    ports:
+      - "8081:8080"
+    depends_on:
+      - front
+      - api
+
+  redis:
+    image: redis:7-alpine
+    deploy:
+      replicas: 1
+```
+
+
