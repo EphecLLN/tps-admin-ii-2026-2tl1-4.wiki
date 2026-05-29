@@ -109,28 +109,62 @@ Pour ce qui est de la configuration de nginx, j'ai ceci :
 ```
 server {
     listen 8080;
+
+    # --- CORS ---
+    add_header Access-Control-Allow-Origin * always;
+    add_header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" always;
+    add_header Access-Control-Allow-Headers "Content-Type, Authorization, HX-Request" always;
+
+    # --- OPTIONS PRE-FLIGHT ---
+    location / {
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://front:80;
+    }
+
     # --- MISC SERVICE ---
-    location /api/misc/ {
+    location = /api/misc {
         proxy_pass http://misc-api:5000;
-        proxy_set_header Host $host;
+    }
+
+    location /api/misc/ {
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://misc-api:5000;
     }
 
     # --- PRODUCT SERVICE ---
-    location /api/products/ {
+    location = /api/products {
         proxy_pass http://products-api:5000;
-        proxy_set_header Host $host;
+    }
+
+    location /api/products/ {
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://products-api:5000;
     }
 
     # --- ORDER SERVICE ---
-    location /api/orders/ {
+    location = /api/orders {
         proxy_pass http://orders-api:5000;
-        proxy_set_header Host $host;
     }
 
-    # --- FRONTEND ---
-    location / {
-        proxy_pass http://front:80;
+    location /api/orders/ {
 
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://orders-api:5000;
     }
 }
 ```
