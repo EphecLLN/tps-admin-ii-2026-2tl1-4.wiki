@@ -173,4 +173,100 @@ J'ai ensuite mis à jour ma stack avec la commande ```docker stack deploy -c doc
 
 # 2 Communication Asynchrone
 
+J'ai rajouté au docker-compose.yml le container rabbitmq comme ceci : 
 
+```
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+    deploy:
+      replicas: 1
+```
+
+Ensuite j'ai rajouté dans le fichier main.py du container 'orders-api' une fonction permettant d'envoyer à la file d'attente les commandes et j'ai modifié la fonction 'create_order' afin qu'elle remplisse cette file d'attente : 
+
+```
+@app.route('/api/orders/do', methods=['GET'])
+def create_order():
+    send_to_queue(request.values)
+
+    return "status: queued"
+```
+
+Suite à ça, on peut apercevoir qu'on reçoit une réponse instantanément après avoir appuyé sur le bouton 'Order products' 
+
+# API Gateway
+
+Voici le nouveau fichier contenant le limitation de requêtes : 
+
+```
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+
+server {
+    listen 8080;
+
+    limit_req zone=api_limit burst=20 nodelay;
+
+    add_header Access-Control-Allow-Origin * always;
+    add_header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" always;
+    add_header Access-Control-Allow-Headers "Content-Type, Authorization, HX-Request" always;
+
+    location / {
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://front:80;
+    }
+
+    location = /api/misc {
+        proxy_pass http://misc-api:5000;
+    }
+
+    location /api/misc/ {
+
+        limit_req zone=api_limit burst=20 nodelay;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://misc-api:5000;
+    }
+
+    location = /api/products {
+        proxy_pass http://products-api:5000;
+    }
+
+    location /api/products/ {
+
+        limit_req zone=api_limit burst=20 nodelay;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://products-api:5000;
+    }
+
+    location = /api/orders {
+        proxy_pass http://orders-api:5000;
+    }
+
+    location /api/orders/ {
+
+        limit_req zone=api_limit burst=20 nodelay;
+
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+
+        proxy_pass http://orders-api:5000;
+    }
+}
+```
+
+Et voici la preuve que la limitation fonctionne :
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f37840ce-c8af-4a9d-9cbd-54065e2baea9" />
